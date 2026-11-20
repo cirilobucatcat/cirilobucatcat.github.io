@@ -17,6 +17,7 @@ export type Project = {
 
 import weakChatMain from '@/public/weakchat/main.png'
 import charlotteMain from '@/public/charlotte/main.png'
+import hicDigitalArchivesMain from '@/public/hic-digital-archives/main.png'
 
 import { StaticImageData } from 'next/image';
 
@@ -63,6 +64,35 @@ export const PROJECTS: Project[] = [
         image: weakChatMain,
         imageAlt: "Preview of the WeakChat interface",
         gallery: [],
+    },
+    {
+        slug: "hic-digital-archives",
+        name: "HIC Digital Archives: Turning a Thesis Policy into a Working Repository",
+        description:
+            "A case study on building the official graduate thesis repository for Holy Infant College of Tacloban City, from guided deposit to admin review to public search.",
+        summary:
+            "HIC Digital Archives is the official online repository of graduate theses at Holy Infant College of Tacloban City, built with Next.js. Graduates deposit their work, an administrator reviews it, and the public can search, read and cite it.",
+        tags: ["Digital Archive", "Education", "Full-stack"],
+        stack: ["Next.js", "React", "Supabase", "PostgreSQL"],
+        features: [
+            "Guided thesis deposit: a one-sitting form with a rich-text abstract, a PDF upload capped at 10 MB, and a built-in policy declaration",
+            "Admin review workflow: every deposit moves through Submitted, For review, Approved or Rejected before it goes public",
+            "Search and browse published theses by title, author and program, with public abstracts",
+            "One-click APA-style citation on every thesis page",
+            "Accounts with email verification and password reset; sign-in is asked only at download and returns readers to the same thesis"
+        ],
+        role: "Designer & full-stack developer",
+        year: "2026",
+        liveUrl: "https://www.hic-digital-archives.com/",
+        repoUrl: "",
+        image: hicDigitalArchivesMain,
+        imageAlt: "Home page of HIC Digital Archives with a thesis search bar over the campus Mercy Building",
+        gallery: [
+            {
+                src: '/hic-digital-archives/gallery1.png',
+                alt: 'HIC Digital Arhive\'s Login Page'
+            },
+        ],
     },
 ];
 
