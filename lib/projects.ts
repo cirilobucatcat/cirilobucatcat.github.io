@@ -16,6 +16,8 @@ export type Project = {
 };
 
 import weakChatMain from '@/public/weakchat/main.png'
+import charlotteMain from '@/public/charlotte/main.png'
+
 import { StaticImageData } from 'next/image';
 
 export const PROJECTS: Project[] = [
@@ -35,7 +37,7 @@ export const PROJECTS: Project[] = [
         year: "2026",
         liveUrl: "https://charlotte-jade-psi.vercel.app/",
         repoUrl: "https://github.com/cirilobucatcat/charlotte",
-        image: weakChatMain,
+        image: charlotteMain,
         imageAlt: "Preview of the Charlotte interface",
         gallery: [],
     },
