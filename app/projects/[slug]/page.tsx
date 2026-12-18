@@ -53,6 +53,7 @@ export default async function ProjectDetailPage({ params }: PageParams) {
 
     const url = `${SITE.url}/projects/${project.slug}`;
     const { previous, next } = getAdjacentProjects(project.slug);
+    const { default: Content } = await import(`@/content/projects/${project.slug}.md`);
 
     const structuredData = {
         "@context": "https://schema.org",
@@ -148,28 +149,9 @@ export default async function ProjectDetailPage({ params }: PageParams) {
                     />
                 </SpecCard>
 
-                <section aria-labelledby="overview-heading" className="flex flex-col gap-3">
-                    <h2 id="overview-heading" className="type-heading-card">
-                        Overview
-                    </h2>
-                    <p className="max-w-175 text-body text-ink-secondary">{project.summary}</p>
-                </section>
-
-                <section aria-labelledby="features-heading" className="flex flex-col gap-3">
-                    <h2 id="features-heading" className="type-heading-card">
-                        Key features
-                    </h2>
-                    <ul className="tb-diff">
-                        {project.features.map((feature) => (
-                            <li key={feature} className="tb-diff-line">
-                                <span className="tb-diff-sign" aria-hidden="true">
-                                    +
-                                </span>
-                                <span className="tb-diff-text">{feature}</span>
-                            </li>
-                        ))}
-                    </ul>
-                </section>
+                <div className="project-content">
+                    <Content />
+                </div>
 
                 {project.gallery.length > 0 && (
                     <section aria-labelledby="gallery-heading" className="flex flex-col gap-3">
