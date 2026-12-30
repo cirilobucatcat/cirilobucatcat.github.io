@@ -20,6 +20,8 @@ import weakChatMain from '@/public/weakchat/main.png'
 import charlotteMain from '@/public/charlotte/main.png'
 import hicDigitalArchivesMain from '@/public/hic-digital-archives/main.png'
 
+import eskorMain from '@/public/eskor/main.png'
+
 import { StaticImageData } from 'next/image';
 
 export const PROJECTS: Project[] = [
@@ -39,6 +41,30 @@ export const PROJECTS: Project[] = [
         image: charlotteMain,
         imageAlt: "Preview of the Charlotte interface",
         gallery: [],
+    },
+    {
+        slug: "eskor",
+        name: "Eskor",
+        description:
+            "An offline scorekeeping app for basketball and volleyball matches, on Android and iPhone.",
+        summary:
+            "Eskor is an offline scorekeeping app for sports matches. The Host saves teams, sets a PIN and starts a match, and the Scorer records a whole basketball or volleyball match, fixing mistakes from an audit trail.",
+        tags: ["Mobile", "Offline-first", "Sports"],
+        stack: ["Flutter", "Dart", "Drift (SQLite)", "Riverpod", "go_router"],
+        role: "Solo developer",
+        year: "2026",
+        image: eskorMain,
+        imageAlt: "Three Eskor phone screens: a final box score, basketball scoring and volleyball scoring",
+        gallery: [
+            {
+                src: "/eskor/gallery1.png",
+                alt: "Eskor's match list, team editor and volleyball line-ups",
+            },
+            {
+                src: "/eskor/gallery2.png",
+                alt: "A finished basketball match in Eskor with its box score and audit trail",
+            },
+        ],
     },
     {
         slug: "weakchat",
