@@ -20,7 +20,9 @@ export default function Projects() {
         <Section id="projects" title="Things I've built" field="field-cyan">
             <div className="featured">
                 <ProjectPiece project={featured} layout="wide" />
-                <ol className="workflow" aria-label={`How ${featured.shortName} works`}>
+                <div className="workflow">
+                    <h4>How {featured.shortName} works</h4>
+                    <ol>
                     {WORKFLOW.map((step) => (
                         <li key={step.title}>
                             <strong>{step.title}</strong>
@@ -28,7 +30,8 @@ export default function Projects() {
                             <span>{step.detail}</span>
                         </li>
                     ))}
-                </ol>
+                    </ol>
+                </div>
             </div>
 
             {paired.length > 0 && (

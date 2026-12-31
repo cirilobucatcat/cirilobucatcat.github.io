@@ -70,10 +70,14 @@ export default function Header() {
             if (wide.matches) setOpen(false);
         }
 
+        // Everything behind the menu leaves the tab order and the accessibility tree.
+        const behind = document.querySelectorAll<HTMLElement>("main, .footer, .skip-link");
+        behind.forEach((element) => (element.inert = true));
         document.body.style.overflow = "hidden";
         window.addEventListener("keydown", onKey);
         wide.addEventListener("change", onWide);
         return () => {
+            behind.forEach((element) => (element.inert = false));
             document.body.style.overflow = "";
             window.removeEventListener("keydown", onKey);
             wide.removeEventListener("change", onWide);
@@ -87,18 +91,26 @@ export default function Header() {
                     <Link href="/" className="nav-logo" onClick={() => setOpen(false)}>
                         <NeonLogo />
                         <span className="sr-only">CJ Lab, {SITE.name}, home</span>
+                        <span className="nav-name" aria-hidden="true">
+                            {SITE.name}
+                        </span>
                     </Link>
 
-                    <button
-                        ref={menuButton}
-                        type="button"
-                        className="btn nav-toggle"
-                        aria-expanded={open}
-                        aria-controls="nav-links"
-                        onClick={() => setOpen((v) => !v)}
-                    >
-                        {open ? "Close" : "Menu"}
-                    </button>
+                    <div className="nav-actions">
+                        <Link href="/#contact" className="btn btn-outline nav-contact">
+                            Contact
+                        </Link>
+                        <button
+                            ref={menuButton}
+                            type="button"
+                            className="btn"
+                            aria-expanded={open}
+                            aria-controls="nav-links"
+                            onClick={() => setOpen((v) => !v)}
+                        >
+                            {open ? "Close" : "Menu"}
+                        </button>
+                    </div>
 
                     <ul id="nav-links" className="nav-links">
                         {NAV_ITEMS.map((item) => (

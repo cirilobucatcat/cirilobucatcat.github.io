@@ -1,4 +1,5 @@
 import { COLORS, Flask } from "../components/lab/art";
+import MotionToggle from "../components/lab/MotionToggle";
 import { wavePath } from "../components/lab/paths";
 import { Button } from "../components/ui";
 
@@ -34,6 +35,7 @@ export default function NotFound() {
                         <path className="drift" d={FRONT_WAVES} fill={COLORS.purple} />
                     </svg>
                 </div>
+                <MotionToggle />
             </div>
         </main>
     );

@@ -11,19 +11,19 @@ export type Role = {
 };
 
 // Newest first. The Experience section and its nav link stay hidden while this list is empty.
-// Roles with more than four highlights show the first three and fold the rest, so lead with the strongest.
+// Each role shows its first two highlights and folds the rest, so lead with the strongest results.
 export const EXPERIENCE: Role[] = [
     {
         title: "IT Programmer",
         company: "Holy Infant College of Tacloban City, Inc.",
         start: "2024-08",
         highlights: [
-            "Accelerates full-stack development (Next.js, React, Laravel, PHP, Vue.js, Tailwind CSS) by building with AI tools such as Claude, Codex, and Cursor, delivering institutional web applications 50% faster than traditional manual development.", 
             "Partners with school staff and administration to automate enrollment workflows, using AI-assisted prototyping to turn requirements into working tools quickly and significantly reduce processing bottlenecks and manual record-keeping errors.",
+            "Uses AI agents to automate scaffolding, test generation, refactoring, and prototyping, shortening the path from requirement to working prototype from 2 days to 4 hours, with every line of generated code reviewed before deployment.",
+            "Accelerates full-stack development (Next.js, React, Laravel, PHP, Vue.js, Tailwind CSS) by building with AI tools such as Claude, Codex, and Cursor, delivering institutional web applications 50% faster than traditional manual development.",
             "Manages and secures the in-house relational database systems, enforcing data integrity, encryption, and automated backups for all student academic records.",
             "Designed a plan-then-execute multi-model workflow: Claude Opus handles architecture and detailed implementation plans, while cost-efficient models (DeepSeek, Qwen3-Coder) carry out the plans, speeding up delivery while cutting AI tooling costs by 10%.",
-            "Uses AI agents to automate scaffolding, test generation, refactoring, and prototyping, shortening the path from requirement to working prototype from 2 days to 4 hours, with every line of generated code reviewed before deployment.",
-            "Diagnoses and resolves hardware, software, and network issues through routine maintenance to sustain 99.9% uptime for critical academic systems."
+            "Diagnoses and resolves hardware, software, and network issues through routine maintenance to sustain 99.9% uptime for critical academic systems.",
         ],
         stack: ["Laravel", "PHP", "Vue.js", "Next.js", "React", "Tailwind CSS", "Claude", "Supabase", "MySQL", "PostgreSQL"],
     },

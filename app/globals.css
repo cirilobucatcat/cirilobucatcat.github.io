@@ -317,6 +317,14 @@
     column-gap: 24px;
   }
 
+  .new-tab {
+    display: inline-block;
+    width: 0.62em;
+    height: 0.62em;
+    margin-left: 0.4em;
+    vertical-align: 0.06em;
+  }
+
   .pill {
     display: inline-block;
     padding: 3px 14px;
@@ -397,8 +405,23 @@
     text-decoration-color: currentColor;
   }
 
-  .nav-toggle {
+  .nav-actions,
+  .nav-name {
     display: none;
+  }
+
+  /* Once the hero's name has scrolled away, the bar says whose lab this is. */
+  @media (min-width: 1200px) {
+    .nav-stuck .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .nav-stuck .nav-name {
+      display: block;
+      font-weight: 800;
+    }
   }
 
   .nav-stuck {
@@ -433,23 +456,44 @@
   }
 
   @media (max-width: 1023px) {
-    .nav-toggle {
-      display: inline-flex;
+    .nav-actions {
+      display: flex;
+      gap: 8px;
     }
 
-    .nav-stuck .nav-toggle,
-    .nav-open .nav-toggle {
+    .nav-contact {
+      display: none;
+    }
+
+    .nav-stuck .btn {
+      min-height: 48px;
+      padding-inline: 14px;
+    }
+
+    .nav-stuck .btn,
+    .nav-open .btn {
       --btn-ground: var(--yellow);
       --btn-ink: var(--night);
     }
 
-    .nav-stuck .nav-toggle:focus-visible,
-    .nav-open .nav-toggle:focus-visible {
+    .nav-stuck .btn:focus-visible,
+    .nav-open .btn:focus-visible {
       outline-color: var(--yellow);
     }
 
     .nav-links {
       display: none;
+    }
+
+    /* Narrower phones only have room for the menu button. */
+    @media (min-width: 380px) {
+      .nav-stuck:not(.nav-open) .nav-contact {
+        display: inline-flex;
+      }
+
+      .nav-stuck:not(.nav-open) .nav-logo svg {
+        width: 118px;
+      }
     }
 
     .nav-open {
@@ -479,7 +523,7 @@
     color: var(--white);
   }
 
-  .page:has(.lost) .nav-toggle {
+  .page:has(.lost) .nav-actions .btn {
     --btn-ground: var(--yellow);
     --btn-ink: var(--night);
   }
@@ -542,6 +586,7 @@
 
   /* ---------- sea scene ---------- */
   .scene {
+    position: relative;
     display: flex;
     justify-content: center;
     margin-top: clamp(20px, 2vw, 28px);
@@ -674,12 +719,53 @@
     overflow: visible;
   }
 
-  /* GitHub's own dark ground, so the dive lands on the next page without a flash. */
-  .dive-dark {
+  /* ---------- pausing the loops ---------- */
+  [data-motion="paused"] :is(.drift, .heave, .roll, .sea-level) {
+    animation-play-state: paused;
+  }
+
+  .motion-toggle {
     position: absolute;
-    inset: 0;
-    background: #0d1117;
-    opacity: 0;
+    right: max(var(--gutter), (100% - 1240px) / 2);
+    bottom: 0;
+    z-index: 3;
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    gap: 8px;
+    font-size: var(--text-sm);
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .motion-toggle:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 5px;
+  }
+
+  /* On phones it sits just below the drawn water lines. */
+  @media (max-width: 639px) {
+    .hero .motion-toggle {
+      bottom: -24px;
+    }
+  }
+
+  @media (max-width: 379px) {
+    .nav-logo svg {
+      width: 118px;
+    }
+  }
+
+  /* On the purple sea of the 404 page. */
+  .lost .motion-toggle {
+    color: var(--night);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .motion-toggle {
+      display: none;
+    }
   }
 
   /* ---------- screenshots ---------- */
@@ -790,13 +876,23 @@
   }
 
   .workflow {
-    display: grid;
-    gap: 20px 32px;
     margin-top: 36px;
     padding: 28px 34px;
     border-radius: var(--radius);
     background: var(--night);
     color: var(--white);
+  }
+
+  .workflow h4 {
+    padding-bottom: 16px;
+    font-size: var(--text-sub);
+    font-weight: 800;
+    line-height: 1.25;
+  }
+
+  .workflow ol {
+    display: grid;
+    gap: 20px 32px;
   }
 
   .workflow li {
@@ -812,13 +908,13 @@
   }
 
   @media (min-width: 560px) {
-    .workflow {
+    .workflow ol {
       grid-template-columns: 1fr 1fr;
     }
   }
 
   @media (min-width: 1024px) {
-    .workflow {
+    .workflow ol {
       grid-template-columns: repeat(4, auto);
       justify-content: space-between;
     }
@@ -883,6 +979,7 @@
     display: grid;
     gap: 10px;
     max-width: var(--measure);
+    padding-top: 10px;
     padding-left: 1.1em;
     list-style: disc;
   }
@@ -1446,7 +1543,7 @@
     z-index: var(--z-intro);
     overflow: hidden;
     visibility: hidden;
-    animation: show 4.8s;
+    animation: show 2.59s;
   }
 
   [data-intro="off"] .intro {
@@ -1458,7 +1555,7 @@
     position: absolute;
     inset: 0;
     visibility: hidden;
-    animation: show 3.86s;
+    animation: show 2.08s;
   }
 
   .intro-night {
@@ -1485,14 +1582,14 @@
     height: auto;
     overflow: visible;
     transform-origin: 16.5% 80%;
-    animation: intro-zoom 1.2s 2.7s both;
+    animation: intro-zoom 0.65s 1.46s both;
   }
 
   .intro-sea {
     position: absolute;
     inset: -50px 0 -10px;
     opacity: 0;
-    animation: intro-sea 4.8s both;
+    animation: intro-sea 2.59s both;
   }
 
   .intro-sea::after {
@@ -1503,53 +1600,53 @@
   }
 
   .pen {
-    animation: pen 0.25s 0.5s cubic-bezier(0.38, 0.05, 0.45, 1) both;
+    animation: pen 0.14s 0.27s cubic-bezier(0.38, 0.05, 0.45, 1) both;
   }
 
   .pen-1 {
-    animation-duration: 0.45s;
-    animation-delay: 0.1s;
+    animation-duration: 0.24s;
+    animation-delay: 0.05s;
   }
 
   .pen-3 {
-    animation-duration: 0.27s;
-    animation-delay: 0.75s;
+    animation-duration: 0.15s;
+    animation-delay: 0.41s;
   }
 
   .pen-4 {
-    animation-duration: 0.24s;
-    animation-delay: 1.02s;
+    animation-duration: 0.13s;
+    animation-delay: 0.55s;
   }
 
   .pen-5 {
-    animation-duration: 0.12s;
-    animation-delay: 1.26s;
+    animation-duration: 0.06s;
+    animation-delay: 0.68s;
   }
 
   .pen-6 {
-    animation-duration: 0.22s;
-    animation-delay: 1.38s;
+    animation-duration: 0.12s;
+    animation-delay: 0.75s;
   }
 
   .intro-logo .fill-sea {
-    animation: rise 0.9s 1.35s cubic-bezier(0.3, 0.6, 0.3, 1) both;
+    animation: rise 0.49s 0.73s cubic-bezier(0.3, 0.6, 0.3, 1) both;
   }
 
   .intro-logo .fill-wave {
-    animation: fill-wave 1.3s linear 3;
+    animation: fill-wave 0.7s linear 3;
   }
 
   .intro-logo .fill-sand {
-    animation: rise 0.6s 1.6s ease-out both;
+    animation: rise 0.32s 0.86s ease-out both;
   }
 
   .intro-logo .fill-palm {
     transform-origin: 105px 127px;
-    animation: grow 0.5s 1.95s ease-out both;
+    animation: grow 0.27s 1.05s ease-out both;
   }
 
   .intro-logo .fill-sun {
-    animation: sunrise 0.7s 2s ease-out both;
+    animation: sunrise 0.38s 1.08s ease-out both;
   }
 
   @keyframes show {

@@ -1,51 +1,65 @@
 "use client";
 
-import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type MouseEvent } from "react";
 import { createPortal } from "react-dom";
 import { COLORS, Flask, Palm } from "./art";
+import MotionToggle from "./MotionToggle";
 import { wavePath } from "./paths";
-import { SITE } from "../../lib/site";
 
 const TILT = 14;
 const DIVE_MS = 1100;
+const SURFACE_MS = 350;
+const TARGET = "#projects";
 
 const BACK_WAVES = wavePath({ from: -40, to: 2160, y: 775, half: 100, height: 30, bottom: 1000 });
 const FRONT_WAVES = wavePath({ from: -120, to: 2080, y: 866, half: 100, height: 34, bottom: 1000 });
 
 type Dive = { matrix: DOMMatrix };
 
-/** A copy of the flask, exactly where it is on screen, that the page zooms into. */
-function DiveOverlay({ matrix }: Dive) {
+/** Jump, without the page's smooth scroll, and let the browser move the reading position as for any in-page link. */
+function jumpToTarget() {
+    const root = document.documentElement;
+    root.style.scrollBehavior = "auto";
+    // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- an anchor on this page, not a route
+    window.location.assign(TARGET);
+    root.style.scrollBehavior = "";
+}
+
+/** A copy of the flask, exactly where it is on screen, that the page zooms into. Its sea becomes the projects' sea. */
+function DiveOverlay({ matrix, onDone }: Dive & { onDone: () => void }) {
+    const overlay = useRef<HTMLDivElement>(null);
     const zoom = useRef<SVGGElement>(null);
-    const dark = useRef<HTMLDivElement>(null);
     const { a, b, c, d, e, f } = matrix;
 
     useEffect(() => {
-        if (!zoom.current || !dark.current) return;
-        // Aim at the clear night sky inside the flask, between its moon and its palm.
-        const x = a * 100 + c * 76 + e;
-        const y = b * 100 + d * 76 + f;
+        if (!zoom.current || !overlay.current) return;
+        // Aim at the middle of the liquid, so the screen ends up plain cyan.
+        const x = a * 100 + c * 161 + e;
+        const y = b * 100 + d * 161 + f;
         zoom.current.style.transformBox = "view-box";
         zoom.current.style.transformOrigin = `${x}px ${y}px`;
-        const timing = { duration: DIVE_MS, fill: "forwards" } as const;
         const dive = zoom.current.animate(
             [
                 { transform: "none", easing: "ease-out" },
                 { transform: "scale(.92)", offset: 0.18, easing: "cubic-bezier(.7,0,.9,.4)" },
                 { transform: `translate(${window.innerWidth / 2 - x}px, ${window.innerHeight / 2 - y}px) scale(90)` },
             ],
-            timing,
+            { duration: DIVE_MS, fill: "forwards" },
         );
-        const fade = dark.current.animate([{ opacity: 0 }, { opacity: 0, offset: 0.8 }, { opacity: 1 }], timing);
-        dive.onfinish = () => window.location.assign(SITE.github);
+        let surface: Animation | undefined;
+        dive.onfinish = () => {
+            jumpToTarget();
+            surface = overlay.current?.animate([{ opacity: 1 }, { opacity: 0 }], { duration: SURFACE_MS, fill: "forwards" });
+            if (surface) surface.onfinish = onDone;
+        };
         return () => {
             dive.cancel();
-            fade.cancel();
+            surface?.cancel();
         };
-    }, [a, b, c, d, e, f]);
+    }, [a, b, c, d, e, f, onDone]);
 
     return (
-        <div aria-hidden="true" className="dive">
+        <div ref={overlay} aria-hidden="true" className="dive">
             <svg width="100%" height="100%">
                 <g ref={zoom}>
                     <g transform={`matrix(${a} ${b} ${c} ${d} ${e} ${f})`}>
@@ -53,27 +67,16 @@ function DiveOverlay({ matrix }: Dive) {
                     </g>
                 </g>
             </svg>
-            <div ref={dark} className="dive-dark" />
         </div>
     );
 }
 
-/** Sun, sea and the floating flask. Clicking the flask dives into it on the way to GitHub. */
+/** Sun, sea and the floating flask. Clicking the flask dives into it and surfaces at the projects. */
 export default function HeroScene() {
     const flask = useRef<SVGGElement>(null);
     const [dive, setDive] = useState<Dive | null>(null);
 
-    // Put the flask back when the visitor returns with the back button, or if GitHub never loads.
-    useEffect(() => {
-        if (!dive) return;
-        const reset = () => setDive(null);
-        const timer = setTimeout(reset, DIVE_MS + 5000);
-        window.addEventListener("pageshow", reset);
-        return () => {
-            clearTimeout(timer);
-            window.removeEventListener("pageshow", reset);
-        };
-    }, [dive]);
+    const endDive = useCallback(() => setDive(null), []);
 
     function onClick(event: MouseEvent<HTMLAnchorElement>) {
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -87,9 +90,9 @@ export default function HeroScene() {
     return (
         <div className="scene">
             <div className="scene-stage">
-                <a href={SITE.github} className="scene-flask" aria-label="Open my GitHub" onClick={onClick}>
+                <a href={TARGET} className="scene-flask" aria-label="See the projects" onClick={onClick}>
                     <span className="scene-tag" aria-hidden="true">
-                        Open GitHub
+                        See the projects
                     </span>
                 </a>
                 <svg aria-hidden="true" viewBox="0 500 1600 440">
@@ -123,7 +126,8 @@ export default function HeroScene() {
                     />
                 </svg>
             </div>
-            {dive && createPortal(<DiveOverlay matrix={dive.matrix} />, document.body)}
+            <MotionToggle />
+            {dive && createPortal(<DiveOverlay matrix={dive.matrix} onDone={endDive} />, document.body)}
         </div>
     );
 }

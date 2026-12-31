@@ -13,6 +13,9 @@ export function SmartLink({ href, className, children }: AnchorProps) {
         return (
             <a href={href} className={className} target="_blank" rel="noopener noreferrer">
                 {children}
+                <svg viewBox="0 0 12 12" className="new-tab" aria-hidden="true">
+                    <path d="M2 10 10 2M3.5 2H10V8.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
                 <span className="sr-only"> (opens in a new tab)</span>
             </a>
         );

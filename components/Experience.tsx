@@ -3,6 +3,9 @@ import { Button, formatDate } from "./ui";
 import { EXPERIENCE } from "../lib/experience";
 import { SITE } from "../lib/site";
 
+/** How many highlights each role shows before the rest fold. */
+const SHOWN = 2;
+
 function Highlights({ lines }: { lines: string[] }) {
     return (
         <ul className="bullets">
@@ -20,7 +23,8 @@ export default function Experience() {
         <Section id="experience" title="Where I've shipped" field="field-pink">
             <ol className="ruled">
                 {EXPERIENCE.map((role) => {
-                    const [lead, ...rest] = role.highlights;
+                    const shown = role.highlights.slice(0, SHOWN);
+                    const rest = role.highlights.slice(SHOWN);
                     return (
                         <li key={`${role.title}-${role.company ?? ""}-${role.start}`} className="ruled-row">
                             <p className="row-date">
@@ -32,12 +36,13 @@ export default function Experience() {
                                     {role.title}
                                     {role.company && `, ${role.company}`}
                                 </h3>
-                                {lead && <p>{lead}</p>}
+                                {shown.length > 0 && <Highlights lines={shown} />}
                                 {rest.length > 0 && (
                                     <details className="more">
                                         <summary>
                                             <span className="more-closed">Show {rest.length} more</span>
                                             <span className="more-open">Show less</span>
+                                            <span className="sr-only"> about {role.company ? `${role.title} at ${role.company}` : role.title}</span>
                                         </summary>
                                         <Highlights lines={rest} />
                                     </details>

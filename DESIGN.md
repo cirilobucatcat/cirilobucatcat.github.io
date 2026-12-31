@@ -139,7 +139,7 @@ Bordered screenshot, title, status pill and year, description, links. The whole 
 AI's part of each step is an empty yellow glass tube; Cirilo's part is a full cyan one. Stacks into boxes below 1024px.
 
 ### Signature: the flask
-It bobs in the hero with its liquid staying level. Clicking it dives into the flask and opens GitHub. The neon sign draws itself as an intro once per session; any key, tap, scroll or the Skip button ends it. Neither runs with reduced motion.
+It bobs in the hero with its liquid staying level. Clicking it dives into the liquid, which becomes the cyan field of the projects section. The neon sign draws itself as an intro once per session; any key, tap, scroll or the Skip button ends it. Neither runs with reduced motion. "Pause motion" beside the sea stops every loop on the site and is remembered; any new loop must stop with it.
 
 ## Do's and Don'ts
 

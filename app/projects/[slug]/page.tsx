@@ -115,7 +115,7 @@ export default async function ProjectDetailPage({ params }: PageParams) {
                     </div>
                 </header>
 
-                <WaveEdge from="var(--pink)" to="var(--cyan)" drift />
+                <WaveEdge from="var(--pink)" to="var(--cyan)" />
                 <div className="case-sea">
                     <div className="wrap">
                         <div className="shot case-shot" style={{ aspectRatio: `${project.image.width} / ${project.image.height}` }}>
