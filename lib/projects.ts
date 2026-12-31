@@ -13,6 +13,8 @@ export type Project = {
     repoUrl?: string;
     image: StaticImageData;
     imageAlt: string;
+    /** Which part of the image stays visible when a card crops it, e.g. "40% 50%". Default centre. */
+    imagePosition?: string;
     gallery: { src: string; alt: string }[];
 };
 
@@ -24,7 +26,31 @@ import eskorMain from '@/public/eskor/main.png'
 
 import { StaticImageData } from 'next/image';
 
+/** In page order. The first project is the featured one on the home page. */
 export const PROJECTS: Project[] = [
+    {
+        slug: "hic-digital-archives",
+        name: "HIC Digital Archives: Turning a Thesis Policy into a Working Repository",
+        description:
+            "A case study on building the official graduate thesis repository for Holy Infant College of Tacloban City, from guided deposit to admin review to public search.",
+        summary:
+            "HIC Digital Archives is the official online repository of graduate theses at Holy Infant College of Tacloban City, built with Next.js. Graduates deposit their work, an administrator reviews it, and the public can search, read and cite it.",
+        tags: ["Digital Archive", "Education", "Full-stack"],
+        stack: ["Next.js", "React", "Supabase", "PostgreSQL"],
+        role: "Designer & full-stack developer",
+        year: "2026",
+        liveUrl: "https://www.hic-digital-archives.com/",
+        repoUrl: "",
+        image: hicDigitalArchivesMain,
+        imageAlt: "Home page of HIC Digital Archives with a thesis search bar over the campus Mercy Building",
+        imagePosition: "40% 50%",
+        gallery: [
+            {
+                src: '/hic-digital-archives/gallery1.png',
+                alt: 'HIC Digital Arhive\'s Login Page'
+            },
+        ],
+    },
     {
         slug: "charlotte",
         name: "Charlotte — Case Study",
@@ -82,28 +108,6 @@ export const PROJECTS: Project[] = [
         image: weakChatMain,
         imageAlt: "Preview of the WeakChat interface",
         gallery: [],
-    },
-    {
-        slug: "hic-digital-archives",
-        name: "HIC Digital Archives: Turning a Thesis Policy into a Working Repository",
-        description:
-            "A case study on building the official graduate thesis repository for Holy Infant College of Tacloban City, from guided deposit to admin review to public search.",
-        summary:
-            "HIC Digital Archives is the official online repository of graduate theses at Holy Infant College of Tacloban City, built with Next.js. Graduates deposit their work, an administrator reviews it, and the public can search, read and cite it.",
-        tags: ["Digital Archive", "Education", "Full-stack"],
-        stack: ["Next.js", "React", "Supabase", "PostgreSQL"],
-        role: "Designer & full-stack developer",
-        year: "2026",
-        liveUrl: "https://www.hic-digital-archives.com/",
-        repoUrl: "",
-        image: hicDigitalArchivesMain,
-        imageAlt: "Home page of HIC Digital Archives with a thesis search bar over the campus Mercy Building",
-        gallery: [
-            {
-                src: '/hic-digital-archives/gallery1.png',
-                alt: 'HIC Digital Arhive\'s Login Page'
-            },
-        ],
     },
 ];
 

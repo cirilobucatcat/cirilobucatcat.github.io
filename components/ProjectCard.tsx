@@ -13,6 +13,7 @@ export default function ProjectCard({ project, position }: { project: Project; p
                 label={`Fig. ${figure}`}
                 image={project.image}
                 alt={project.imageAlt}
+                imagePosition={project.imagePosition}
                 sizes="(min-width: 1024px) 564px, 100vw"
                 className="h-52.5 border-b border-line-card"
             />

@@ -32,16 +32,19 @@ export default function Hero() {
                     </h1>
 
                     <p className="max-w-140 text-body-lg text-ink-secondary">
-                        I plan, build, and ship end-to-end web applications, using AI to move faster. Focused on production-ready systems
-                        that solve real problems.
+                        I plan, build, and ship end-to-end web applications,{" "}
+                        <a href="#ai" className="text-signal underline underline-offset-4 transition-colors hover:text-amber">
+                            using AI to move faster
+                        </a>
+                        . Focused on production-ready systems that solve real problems.
                     </p>
 
                     <div className="flex flex-wrap gap-3.5">
-                        <Button target="_blank" href="https://drive.google.com/file/d/1ZgKPq9OZ05U5VAY5AWhZps49j0_KAz64/view?usp=drive_link" arrow>
-                            download resume
+                        <Button href="#contact" arrow>
+                            start a project
                         </Button>
-                        <Button href="#ai" variant="ghost">
-                            how I build with AI
+                        <Button href="https://drive.google.com/file/d/1ZgKPq9OZ05U5VAY5AWhZps49j0_KAz64/view?usp=drive_link" variant="ghost">
+                            download resume
                         </Button>
                     </div>
 

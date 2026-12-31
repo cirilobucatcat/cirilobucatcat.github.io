@@ -9,6 +9,7 @@ export default function FeaturedProject({ project }: { project: Project }) {
                 label="Fig. 02 · Featured"
                 image={project.image}
                 alt={project.imageAlt}
+                imagePosition={project.imagePosition}
                 sizes="(min-width: 1024px) 660px, 100vw"
                 className="aspect-2/1 min-h-0 min-w-0 flex-[1.3_1_440px] border-r border-b border-line-dash lg:aspect-auto lg:min-h-85"
             />

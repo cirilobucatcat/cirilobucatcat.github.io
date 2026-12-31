@@ -424,6 +424,8 @@ type FigureProps = {
     label?: string;
     image?: StaticImageData;
     alt?: string;
+    /** CSS object-position: which part stays visible when the frame crops the image. Default centre. */
+    imagePosition?: string;
     /** Placeholder text when there is no image. */
     caption?: string;
     /** Load ahead of other images: use for the one above the fold. */
@@ -433,7 +435,7 @@ type FigureProps = {
     style?: CSSProperties;
 };
 
-export function Figure({ label, image, alt = "", caption = "[ screenshot ]", eager, sizes, className, style }: FigureProps) {
+export function Figure({ label, image, alt = "", imagePosition, caption = "[ screenshot ]", eager, sizes, className, style }: FigureProps) {
     return (
         <figure className={cx("tb-figure", className)} style={style}>
             {image ? (
@@ -445,6 +447,7 @@ export function Figure({ label, image, alt = "", caption = "[ screenshot ]", eag
                     loading={eager ? "eager" : "lazy"}
                     fetchPriority={eager ? "high" : "auto"}
                     className="tb-figure-img"
+                    style={{ objectPosition: imagePosition }}
                 />
             ) : (
                 <span className="tb-figure-caption">{caption}</span>
