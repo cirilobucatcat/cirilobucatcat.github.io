@@ -64,9 +64,9 @@ export default function Home() {
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(structuredData) }} />
             <Hero />
             <Projects />
-            <TechStack />
             <Services />
             <Workflow />
+            <TechStack />
             <Experience />
             <Certificates />
             <Contact />

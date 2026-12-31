@@ -200,5 +200,19 @@ body { margin: 0; font-family: var(--font-mono); background: var(--ground); colo
  * These keep the corner marks, timeline node and title-block cells at the system's drawn size.
  */
 .tb-spec::before, .tb-spec::after, .tb-commit-node, .tb-titleblock-cell { box-sizing: content-box; }
-/* The system's amber label is drawn over the dark figure grid; over a real screenshot it needs a backing. */
-.tb-figure-img ~ .tb-figure-label { top: 0; left: 0; padding: 6px 12px; background: var(--surface-window); border-right: 1px solid var(--line-card); border-bottom: 1px solid var(--line-card); }
+/* Amber is kept for prompts, section tags and the one highlighted item; routine marks are blue. */
+.tb-spec:not(.tb-spec-amber)::before, .tb-spec:not(.tb-spec-amber)::after { border-color: var(--signal); }
+.tb-commit-hash { color: var(--ink-muted); }
+/* Reading sizes: the bundle's 13px is too small for sentences. */
+.tb-link, .tb-spec-row, .tb-nav-link { font-size: 14px; }
+.tb-role-text, .tb-diff { font-size: 15px; }
+.tb-diff { max-width: 700px; }
+.tb-link { min-height: 44px; }
+.tb-titleblock-label { font-size: 11px; }
+/* Shadows draw the right and bottom rules, and the frame clips the outer ones, so stacked cells never double up. */
+.tb-titleblock { overflow: hidden; }
+.tb-titleblock-cell { border-right: 0; box-shadow: 1px 0 0 var(--line-card), 0 1px 0 var(--line-card); }
+/* The section being read. */
+.tb-nav-link[aria-current] { color: var(--amber); }
+.tb-nav-cta[aria-current] { border-color: var(--amber); color: var(--amber); }
+

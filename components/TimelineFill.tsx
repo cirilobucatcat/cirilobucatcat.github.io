@@ -18,7 +18,6 @@ export default function TimelineFill({ children }: { children: ReactNode }) {
         const timeline = ref.current;
         if (!timeline) return;
 
-        const entries = timeline.querySelectorAll<HTMLElement>(".tb-commit");
         const nodes = timeline.querySelectorAll<HTMLElement>(".tb-commit-node");
         const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
         let frame = 0;
@@ -42,13 +41,9 @@ export default function TimelineFill({ children }: { children: ReactNode }) {
             timeline.style.setProperty("--timeline-x", `${first.x - 1}px`);
             timeline.style.setProperty("--timeline-start", `${first.y}px`);
             timeline.style.setProperty("--timeline-fill", `${fill}px`);
-            // A circle fills, and its entry slides in, as soon as the line touches the circle's top edge.
-            // Entries are only hidden once this script runs, so no-JS and reduced-motion visitors see everything.
-            timeline.toggleAttribute("data-enhanced", !reducedMotion.matches);
+            // A circle fills as soon as the line touches its top edge. The text itself never waits for this.
             nodes.forEach((node, i) => {
-                const reached = reading >= centres[i].y - node.offsetHeight / 2;
-                node.toggleAttribute("data-reached", reached);
-                entries[i]?.toggleAttribute("data-reached", reached);
+                node.toggleAttribute("data-reached", reading >= centres[i].y - node.offsetHeight / 2);
             });
         }
 

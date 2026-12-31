@@ -50,7 +50,7 @@
   --space-6: 24px;
   --space-8: 32px;
   --space-12: 48px;
-  --space-section: 104px;
+  --space-section: clamp(56px, 9vw, 104px);
 
   --radius-none: 0px;
   --radius-xs: 3px;
@@ -92,9 +92,9 @@
   --color-line-card: var(--line-card);
   --color-line-chip: var(--line-chip);
 
-  --text-body-lg: 16px;
-  --text-body: 14px;
-  --text-body-sm: 13px;
+  --text-body-lg: 17px;
+  --text-body: 16px;
+  --text-body-sm: 15px;
   --text-label: 12px;
   --text-caption: 11px;
   --text-micro: 10px;
@@ -108,6 +108,18 @@
   ::selection {
     background: var(--amber);
     color: var(--on-amber);
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
   }
 
   :focus-visible {
@@ -240,49 +252,203 @@
     }
   }
 
-  /* Title, description and stack slide in from the left, one after another, when their circle fills. */
-  .site-timeline .tb-commit-title,
-  .site-timeline .tb-diff-line,
-  .site-timeline .tb-chips {
-    transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  /* Each highlight line slides in on its own, staggered by its index (--i set on the line). */
-  .site-timeline .tb-diff-line {
-    transition-delay: calc(0.2s + var(--i, 0) * 0.2s);
-  }
-
-  .site-timeline .tb-chips {
-    transition-delay: calc(0.2s + var(--line-count, 0) * 0.2s);
-  }
-
-  /* Scrolling back up, reverse the order: chips go first, then the lines bottom to top, then the title. */
-  .site-timeline[data-enhanced] .tb-commit:not([data-reached]) .tb-chips {
-    transition-delay: 0s;
-  }
-
-  .site-timeline[data-enhanced] .tb-commit:not([data-reached]) .tb-diff-line {
-    transition-delay: calc(0.05s + (var(--line-count, 1) - 1 - var(--i, 0)) * 0.1s);
-  }
-
-  .site-timeline[data-enhanced] .tb-commit:not([data-reached]) .tb-commit-title {
-    transition-delay: calc(0.05s + var(--line-count, 0) * 0.1s);
-  }
-
-  .site-timeline[data-enhanced] .tb-commit:not([data-reached]) :is(.tb-commit-title, .tb-diff-line, .tb-chips) {
-    opacity: 0;
-    transform: translateX(-28px);
-  }
-
   @media (prefers-reduced-motion: reduce) {
     .site-timeline .tb-commit-node::after {
       display: none;
     }
   }
 
+  /* ---------- screenshots ---------- */
+  .site-shot {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+  }
+
+  .site-shot-label {
+    flex: none;
+    padding: 6px 14px;
+    border-bottom: 1px solid var(--line-card);
+    background: var(--surface-window);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+
+  .site-shot-frame {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  @media (max-width: 639px) {
+    .site-phone-crop {
+      transform: scale(var(--phone-scale));
+      transform-origin: var(--phone-origin);
+    }
+  }
+
+  /* The whole card opens the case study; other links in the card sit above the stretched area. */
+  .site-card-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+
+  .site-card-extra {
+    position: relative;
+    z-index: 2;
+  }
+
+  /* ---------- folded highlights ---------- */
+  .site-more {
+    max-width: 700px;
+  }
+
+  .site-more > summary {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    color: var(--signal);
+    font-size: 14px;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .site-more > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .site-more > summary:hover {
+    color: var(--signal-hover);
+  }
+
+  .site-more > summary::before {
+    content: "+";
+    width: 1.4em;
+  }
+
+  .site-more[open] > summary::before {
+    content: "-";
+  }
+
+  .site-more:not([open]) .site-more-open,
+  .site-more[open] .site-more-closed {
+    display: none;
+  }
+
+  @media print {
+    .site-more > summary {
+      display: none;
+    }
+
+    .site-more::details-content {
+      display: block;
+      block-size: auto;
+      content-visibility: visible;
+    }
+  }
+
+  /*
+   * ---------- AI / ME lanes ----------
+   * One drawing, two lanes: what AI drafts (dashed, open) above what I decide (solid, filled).
+   * On wide screens each step is a column and subgrid keeps the lanes level across all four.
+   */
+  .site-lanes {
+    display: grid;
+    gap: 36px;
+  }
+
+  .site-lane-step {
+    display: grid;
+    gap: 12px;
+  }
+
+  .site-lane-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .site-lane-head::before {
+    content: "";
+    width: 11px;
+    height: 11px;
+    flex: none;
+    border-radius: var(--radius-dot);
+    background: var(--signal);
+  }
+
+  .site-lane-head::after {
+    content: "";
+    flex: 1;
+    border-top: 1px dashed var(--line-strong);
+  }
+
+  .site-lane {
+    padding: 18px;
+    border: 1px dashed var(--amber-line);
+  }
+
+  .site-lane-me {
+    border: 1px solid var(--line-strong);
+    background: color-mix(in srgb, var(--action) 14%, var(--ground));
+  }
+
+  .site-lane .tb-role-text {
+    font-size: 15px;
+  }
+
+  @media (min-width: 1024px) {
+    .site-lanes {
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(3, auto);
+      gap: 16px 0;
+    }
+
+    .site-lane-step {
+      grid-row: span 3;
+      grid-template-rows: subgrid;
+      gap: inherit;
+    }
+
+    .site-lane-step:not(:first-child) .site-lane {
+      border-left: 0;
+    }
+
+    .site-lane {
+      padding: 24px 20px;
+    }
+  }
+
+  /* ---------- tech stack table ---------- */
+  .site-stack-row {
+    display: grid;
+    gap: 4px 24px;
+    padding: 16px 20px;
+  }
+
+  .site-stack-row + .site-stack-row {
+    border-top: 1px dashed var(--line-dash);
+  }
+
+  .site-stack-core {
+    background: var(--amber-soft);
+  }
+
+  @media (min-width: 640px) {
+    .site-stack-row {
+      grid-template-columns: 180px 1fr;
+      align-items: baseline;
+    }
+  }
+
   /* ---------- type styles from tokens.json that the bundle has no class for ---------- */
   .type-display-lg {
-    font-size: clamp(36px, 5.8vw, 76px);
+    font-size: clamp(36px, 5.8vw, 70px);
     line-height: 1.04;
     font-weight: 700;
     letter-spacing: -0.045em;
@@ -321,7 +487,7 @@
     flex-direction: column;
     gap: 12px;
     max-width: 700px;
-    font-size: 14px;
+    font-size: 16px;
     line-height: 1.7;
     color: var(--ink-secondary);
   }
@@ -350,7 +516,7 @@
 
   .project-content > h4 {
     margin-top: 8px;
-    font-size: 14px;
+    font-size: 16px;
   }
 
   .project-content strong {

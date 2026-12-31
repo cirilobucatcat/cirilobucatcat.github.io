@@ -3,16 +3,16 @@ import Section from "./Section";
 
 const CERTIFICATES = [
     {
-        title: "Google Digital Marketing & E-commerce Professional Certificate(v.2)",
-        description: "Certified training covering digital marketing strategy, channels, and analytics.",
-        year: "2026",
-        link: "https://www.credly.com/badges/7b6d5d11-30fd-494c-b0e2-291aab5c306f/public_url",
-    },
-    {
-        title: "Google Cybersecurity Professional Certificate(v.2)",
+        title: "Google Cybersecurity Professional Certificate (v.2)",
         description: "Certified training covering core cybersecurity principles and best practices.",
         year: "2026",
         link: "https://www.credly.com/badges/1be80ef6-ea03-47fc-b5f5-d105242903d3/public_url",
+    },
+    {
+        title: "Google Digital Marketing & E-commerce Professional Certificate (v.2)",
+        description: "Certified training covering digital marketing strategy, channels, and analytics.",
+        year: "2026",
+        link: "https://www.credly.com/badges/7b6d5d11-30fd-494c-b0e2-291aab5c306f/public_url",
     },
 ];
 
@@ -55,7 +55,7 @@ export default function Certificates() {
                                 <span>
                                     issued <time dateTime={cert.year}>{cert.year}</time> · via Credly
                                 </span>
-                                <TextLink href={cert.link} arrow="↗" className="text-label">
+                                <TextLink href={cert.link} arrow="↗">
                                     verify<span className="sr-only">: {cert.title}</span>
                                 </TextLink>
                             </p>

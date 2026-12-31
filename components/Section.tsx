@@ -18,7 +18,7 @@ export default function Section({ id, title, command, children }: SectionProps) 
     return (
         <section id={id} aria-labelledby={headingId} className={cx("site-section", meta.band && "site-section-band")}>
             <div className="site-container flex flex-col gap-8 py-(--space-section)">
-                <SectionHeader id={headingId} index={meta.index} label={meta.label} title={title} command={command} sheet={meta.sheet} />
+                <SectionHeader id={headingId} label={meta.label} title={title} command={command} sheet={meta.sheet} />
                 {children}
             </div>
         </section>

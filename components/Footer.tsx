@@ -17,7 +17,7 @@ export default function Footer() {
                     <p>
                         <span aria-hidden="true">{"// "}</span>© {new Date().getFullYear()} {SITE.name} · built with Next.js
                     </p>
-                    <TextLink href="#top" variant="quiet" arrow="↑" className="text-label">
+                    <TextLink href="#top" variant="quiet" arrow="↑">
                         back to top
                     </TextLink>
                 </div>

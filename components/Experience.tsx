@@ -1,7 +1,8 @@
-import { ChipList, CommitEntry } from "./blueprint";
+import { ChipList, CommitEntry, TextLink } from "./blueprint";
 import Section from "./Section";
 import TimelineFill from "./TimelineFill";
 import { EXPERIENCE } from "../lib/experience";
+import { SITE } from "../lib/site";
 
 /** A stable, commit-like label for a role. Decoration only: it identifies nothing. */
 function shortHash(input: string) {
@@ -35,6 +36,9 @@ export default function Experience() {
                     </CommitEntry>
                 ))}
             </TimelineFill>
+            <TextLink href={SITE.resume} arrow="↗" className="self-start">
+                view resume
+            </TextLink>
         </Section>
     );
 }

@@ -250,9 +250,28 @@ function formatDate(value: string) {
     return match && month ? `${month} ${match[1]}` : value.slice(0, 4);
 }
 
+function DiffLines({ lines }: { lines: string[] }) {
+    return (
+        <ul className="tb-diff">
+            {lines.map((line) => (
+                <li key={line} className="tb-diff-line">
+                    <span className="tb-diff-sign" aria-hidden="true">
+                        +
+                    </span>
+                    <span className="tb-diff-text">{line}</span>
+                </li>
+            ))}
+        </ul>
+    );
+}
+
 /** One role in the experience timeline. Renders a list item; wrap entries in an ol. */
 export function CommitEntry({ hash, title, company, start, end, lines, first, last, children }: CommitEntryProps) {
     const head = !end;
+    // Fold only when it hides at least two lines.
+    const fold = lines.length > 4;
+    const shown = fold ? lines.slice(0, 3) : lines;
+    const folded = fold ? lines.slice(3) : [];
     return (
         <li className={cx("tb-commit", head && "tb-commit-is-head")}>
             <div className="tb-commit-rail" aria-hidden="true">
@@ -260,7 +279,7 @@ export function CommitEntry({ hash, title, company, start, end, lines, first, la
                 <span className="tb-commit-node" />
                 <span className={cx("tb-commit-stem", "tb-commit-stem-bottom", last && "tb-commit-stem-hidden")} />
             </div>
-            <article className="tb-commit-body" style={{ "--line-count": lines.length } as CSSProperties}>
+            <article className="tb-commit-body">
                 <p className="tb-commit-meta">
                     <span className="tb-commit-hash" aria-hidden="true">
                         commit {hash}
@@ -280,16 +299,16 @@ export function CommitEntry({ hash, title, company, start, end, lines, first, la
                     )}
                 </h3>
                 {lines.length > 0 && (
-                    <ul className="tb-diff">
-                        {lines.map((line, i) => (
-                            <li key={line} className="tb-diff-line" style={{ "--i": i } as CSSProperties}>
-                                <span className="tb-diff-sign" aria-hidden="true">
-                                    +
-                                </span>
-                                <span className="tb-diff-text">{line}</span>
-                            </li>
-                        ))}
-                    </ul>
+                    <DiffLines lines={shown} />
+                )}
+                {folded.length > 0 && (
+                    <details className="site-more">
+                        <summary>
+                            <span className="site-more-closed">show {folded.length} more</span>
+                            <span className="site-more-open">show less</span>
+                        </summary>
+                        <DiffLines lines={folded} />
+                    </details>
                 )}
                 {children}
             </article>
@@ -302,8 +321,6 @@ export function CommitEntry({ hash, title, company, start, end, lines, first, la
 type SectionHeaderProps = {
     /** Id for the heading, so the section can point at it with aria-labelledby. */
     id?: string;
-    /** "01" renders as "[01]". */
-    index?: string;
     /** Uppercased tag text, e.g. "Projects". */
     label: string;
     title: ReactNode;
@@ -314,14 +331,11 @@ type SectionHeaderProps = {
     as?: "h1" | "h2";
 };
 
-export function SectionHeader({ id, index, label, title, command, sheet, as: Heading = "h2" }: SectionHeaderProps) {
+export function SectionHeader({ id, label, title, command, sheet, as: Heading = "h2" }: SectionHeaderProps) {
     return (
         <header className="tb-section-header">
             <div className="tb-section-main">
-                <p className="tb-section-tag">
-                    {index && <span aria-hidden="true">[{index}] </span>}
-                    {label}
-                </p>
+                <p className="tb-section-tag">{label}</p>
                 <Heading id={id} className="tb-section-title">
                     {title}
                 </Heading>
@@ -357,7 +371,7 @@ type SpecCardProps<T extends ElementType> = {
     as?: T;
     /** amber: the one highlighted card in a group. */
     tone?: "default" | "amber";
-    /** Hover lift. Set false for static containers. */
+    /** Hover lift. Only for cards that are links; it promises a click. */
     lift?: boolean;
     /** Add space-card (22px) padding. */
     pad?: boolean;
@@ -370,7 +384,7 @@ type SpecCardProps<T extends ElementType> = {
 export function SpecCard<T extends ElementType = "div">({
     as,
     tone = "default",
-    lift = true,
+    lift = false,
     pad,
     surface = "default",
     className,
@@ -405,20 +419,6 @@ export function SpecRow({ label, children }: { label: string; children: ReactNod
     );
 }
 
-/** A tool joined to its use by a dotted leader. Renders a dt/dd pair; wrap rows in a dl. */
-export function LeaderRow({ name, use, tone = "default" }: { name: string; use: string; tone?: "default" | "amber" }) {
-    return (
-        // When the pair is too long for one line, the use drops to the next line and the leader fills it.
-        <div className={cx("tb-leader flex-wrap", tone === "amber" && "tb-leader-amber")}>
-            <dt className="tb-leader-name">{name}</dt>
-            <dd className="flex min-w-0 flex-auto items-baseline gap-2">
-                <span className="tb-leader-dots" aria-hidden="true" />
-                <span className="tb-leader-use">{use}</span>
-            </dd>
-        </div>
-    );
-}
-
 type FigureProps = {
     /** Amber corner label, e.g. "FIG. 02". */
     label?: string;
@@ -428,17 +428,36 @@ type FigureProps = {
     imagePosition?: string;
     /** Placeholder text when there is no image. */
     caption?: string;
+    /** Zoom applied on phones only. */
+    phoneCrop?: { scale: number; origin: string };
     /** Load ahead of other images: use for the one above the fold. */
     eager?: boolean;
     sizes?: string;
     className?: string;
-    style?: CSSProperties;
+    /** Applied to the image frame, so an aspect ratio excludes the label bar. */
+    frameStyle?: CSSProperties;
 };
 
-export function Figure({ label, image, alt = "", imagePosition, caption = "[ screenshot ]", eager, sizes, className, style }: FigureProps) {
+/** A captioned image. The label sits in its own bar, so it never covers the screenshot. */
+export function Figure({ label, image, alt = "", imagePosition, caption = "[ screenshot ]", phoneCrop, eager, sizes, className, frameStyle }: FigureProps) {
+    if (!image) {
+        return (
+            <figure className={cx("tb-figure", className)}>
+                <span className="tb-figure-caption">{caption}</span>
+                {label && <figcaption className="tb-figure-label">{label}</figcaption>}
+            </figure>
+        );
+    }
+
+    const imageStyle = {
+        objectPosition: imagePosition,
+        ...(phoneCrop && { "--phone-scale": phoneCrop.scale, "--phone-origin": phoneCrop.origin }),
+    } as CSSProperties;
+
     return (
-        <figure className={cx("tb-figure", className)} style={style}>
-            {image ? (
+        <figure className={cx("tb-figure", "site-shot", className)}>
+            {label && <figcaption className="site-shot-label">{label}</figcaption>}
+            <div className="site-shot-frame" style={frameStyle}>
                 <Image
                     src={image}
                     alt={alt}
@@ -446,13 +465,10 @@ export function Figure({ label, image, alt = "", imagePosition, caption = "[ scr
                     sizes={sizes}
                     loading={eager ? "eager" : "lazy"}
                     fetchPriority={eager ? "high" : "auto"}
-                    className="tb-figure-img"
-                    style={{ objectPosition: imagePosition }}
+                    className={cx("tb-figure-img", phoneCrop && "site-phone-crop")}
+                    style={imageStyle}
                 />
-            ) : (
-                <span className="tb-figure-caption">{caption}</span>
-            )}
-            {label && <figcaption className="tb-figure-label">{label}</figcaption>}
+            </div>
         </figure>
     );
 }

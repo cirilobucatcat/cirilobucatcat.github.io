@@ -18,9 +18,7 @@ export async function generateMetadata({ params }: PageParams): Promise<Metadata
     if (!project) return {};
 
     const image = {
-        url: project.image.src,
-        width: project.image.width,
-        height: project.image.height,
+        url: `/${project.slug}/main.png`,
         alt: project.imageAlt,
     };
 
@@ -74,7 +72,7 @@ export default async function ProjectDetailPage({ params }: PageParams) {
                 headline: project.name,
                 description: project.description,
                 abstract: project.summary,
-                image: `${SITE.url}${project.image.src}`,
+                image: `${SITE.url}/${project.slug}/main.png`,
                 dateCreated: project.year,
                 keywords: [...project.tags, ...project.stack].join(", "),
                 inLanguage: "en",
@@ -113,7 +111,8 @@ export default async function ProjectDetailPage({ params }: PageParams) {
                 <p className="max-w-175 text-body-lg text-ink-secondary">{project.description}</p>
 
                 <div className="flex flex-col gap-1">
-                    <SpecCard as="dl" lift={false} surface="window" className="max-w-190 px-4.5 py-1.5">
+                    <SpecCard as="dl" surface="window" className="max-w-190 px-4.5 py-1.5">
+                        <SpecRow label="Status">{project.status}</SpecRow>
                         <SpecRow label="Role">{project.role}</SpecRow>
                         <SpecRow label="Year">
                             <time dateTime={project.year}>{project.year}</time>
@@ -137,7 +136,7 @@ export default async function ProjectDetailPage({ params }: PageParams) {
                     )}
                 </div>
 
-                <SpecCard lift={false}>
+                <SpecCard>
                     <Figure
                         label="Fig. 01"
                         image={project.image}
@@ -145,7 +144,7 @@ export default async function ProjectDetailPage({ params }: PageParams) {
                         eager
                         sizes="(min-width: 1248px) 1152px, 100vw"
                         className="min-h-0"
-                        style={{ aspectRatio: `${project.image.width} / ${project.image.height}` }}
+                        frameStyle={{ aspectRatio: `${project.image.width} / ${project.image.height}` }}
                     />
                 </SpecCard>
 

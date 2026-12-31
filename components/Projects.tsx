@@ -8,13 +8,13 @@ export default function Projects() {
     const count = PROJECTS.length;
 
     return (
-        <Section id="projects" title="Things I've built and shipped" command="ls ./projects --featured">
+        <Section id="projects" title="Things I've built" command="ls ./projects --featured">
             <FeaturedProject project={featured} />
 
             {others.length > 0 && (
-                <ul className="flex flex-wrap gap-6">
+                <ul className="grid gap-6 lg:grid-cols-3">
                     {others.map((project, i) => (
-                        <li key={project.slug} className="flex min-w-0 flex-[1_1_380px]">
+                        <li key={project.slug} className="flex min-w-0">
                             <ProjectCard project={project} position={i + 2} />
                         </li>
                     ))}
@@ -26,7 +26,7 @@ export default function Projects() {
                     ✓
                 </span>{" "}
                 {count} {count === 1 ? "project" : "projects"} listed{" "}
-                <span className="text-amber" aria-hidden="true">
+                <span aria-hidden="true">
                     ·
                 </span>{" "}
                 more case studies in progress
