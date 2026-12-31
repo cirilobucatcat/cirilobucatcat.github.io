@@ -1,0 +1,260 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-31T06:31:01.487002+00:00",
+  "title": "Design System: CJ Lab",
+  "extensions": {
+    "colorMeta": {
+      "night": {
+        "role": "neutral",
+        "displayName": "Night",
+        "canonical": "#07070f",
+        "tonalRamp": [
+          "oklch(15% 0.008 284)",
+          "oklch(27% 0.010 284)",
+          "oklch(39% 0.013 284)",
+          "oklch(51% 0.016 284)",
+          "oklch(63% 0.018 284)",
+          "oklch(75% 0.015 284)",
+          "oklch(85% 0.012 284)",
+          "oklch(95% 0.010 284)"
+        ]
+      },
+      "violet": {
+        "role": "secondary",
+        "displayName": "Flask Night",
+        "canonical": "#2a0f5c",
+        "tonalRamp": [
+          "oklch(15% 0.052 291)",
+          "oklch(27% 0.071 291)",
+          "oklch(39% 0.091 291)",
+          "oklch(51% 0.111 291)",
+          "oklch(63% 0.120 291)",
+          "oklch(75% 0.101 291)",
+          "oklch(85% 0.085 291)",
+          "oklch(95% 0.068 291)"
+        ]
+      },
+      "pink": {
+        "role": "primary",
+        "displayName": "Sky Pink",
+        "canonical": "#ff2e88",
+        "tonalRamp": [
+          "oklch(15% 0.101 2)",
+          "oklch(27% 0.140 2)",
+          "oklch(39% 0.178 2)",
+          "oklch(51% 0.216 2)",
+          "oklch(63% 0.235 2)",
+          "oklch(75% 0.197 2)",
+          "oklch(85% 0.165 2)",
+          "oklch(95% 0.133 2)"
+        ]
+      },
+      "cyan": {
+        "role": "primary",
+        "displayName": "Sea Cyan",
+        "canonical": "#00e5ff",
+        "tonalRamp": [
+          "oklch(15% 0.060 209)",
+          "oklch(27% 0.083 209)",
+          "oklch(39% 0.106 209)",
+          "oklch(51% 0.129 209)",
+          "oklch(63% 0.140 209)",
+          "oklch(75% 0.117 209)",
+          "oklch(85% 0.098 209)",
+          "oklch(95% 0.079 209)"
+        ]
+      },
+      "deep": {
+        "role": "secondary",
+        "displayName": "Deep Water",
+        "canonical": "#00b4e6",
+        "tonalRamp": [
+          "oklch(15% 0.057 227)",
+          "oklch(27% 0.079 227)",
+          "oklch(39% 0.100 227)",
+          "oklch(51% 0.122 227)",
+          "oklch(63% 0.133 227)",
+          "oklch(75% 0.111 227)",
+          "oklch(85% 0.093 227)",
+          "oklch(95% 0.075 227)"
+        ]
+      },
+      "yellow": {
+        "role": "primary",
+        "displayName": "Sun Yellow",
+        "canonical": "#f7f32e",
+        "tonalRamp": [
+          "oklch(15% 0.080 108)",
+          "oklch(27% 0.110 108)",
+          "oklch(39% 0.141 108)",
+          "oklch(51% 0.171 108)",
+          "oklch(63% 0.186 108)",
+          "oklch(75% 0.156 108)",
+          "oklch(85% 0.130 108)",
+          "oklch(95% 0.105 108)"
+        ]
+      },
+      "purple": {
+        "role": "secondary",
+        "displayName": "Palm Purple",
+        "canonical": "#b14cff",
+        "tonalRamp": [
+          "oklch(15% 0.105 306)",
+          "oklch(27% 0.145 306)",
+          "oklch(39% 0.184 306)",
+          "oklch(51% 0.224 306)",
+          "oklch(63% 0.243 306)",
+          "oklch(75% 0.204 306)",
+          "oklch(85% 0.171 306)",
+          "oklch(95% 0.138 306)"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0.000 90)",
+          "oklch(27% 0.000 90)",
+          "oklch(39% 0.000 90)",
+          "oklch(51% 0.000 90)",
+          "oklch(63% 0.000 90)",
+          "oklch(75% 0.000 90)",
+          "oklch(85% 0.000 90)",
+          "oklch(95% 0.000 90)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero, 404, next project"
+      },
+      "section": {
+        "displayName": "Section",
+        "purpose": "One per colour field"
+      },
+      "heading": {
+        "displayName": "Heading",
+        "purpose": "Projects and services"
+      },
+      "sub": {
+        "displayName": "Sub",
+        "purpose": "Roles and certificates"
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Opening paragraphs"
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text"
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Hover and state changes"
+      },
+      {
+        "name": "drift",
+        "value": "9s linear infinite",
+        "purpose": "Front waves"
+      },
+      {
+        "name": "heave",
+        "value": "2.3s ease-in-out infinite alternate",
+        "purpose": "The floating flask"
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "The main action on a bright field.",
+      "html": "<a class=\"ds-btn\" href=\"#\">Start a project</a>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border:5px solid #07070f;border-radius:999px;font:800 18px var(--font-rounded),sans-serif;text-decoration:none;cursor:pointer;transition:background-color .2s,color .2s,transform .2s;background:#07070f;color:#fff}.ds-btn:hover{background:transparent;color:#07070f}.ds-btn:active{transform:scale(.96)}.ds-btn:focus-visible{outline:4px solid #07070f;outline-offset:4px}"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-hover",
+      "description": "The secondary action.",
+      "html": "<a class=\"ds-btn-o\" href=\"#\">View resume</a>",
+      "css": ".ds-btn-o{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border:5px solid #07070f;border-radius:999px;font:800 18px var(--font-rounded),sans-serif;text-decoration:none;cursor:pointer;transition:background-color .2s,color .2s,transform .2s;background:transparent;color:#07070f}.ds-btn-o:hover{background:#07070f;color:#fff}.ds-btn-o:active{transform:scale(.96)}.ds-btn-o:focus-visible{outline:4px solid #07070f;outline-offset:4px}"
+    },
+    {
+      "name": "Status Pill",
+      "kind": "chip",
+      "refersTo": "pill",
+      "description": "A project's status.",
+      "html": "<span class=\"ds-pill\">Live</span>",
+      "css": ".ds-pill{display:inline-block;padding:3px 14px;border-radius:999px;background:#07070f;color:#fff;font:800 17px/1.5 var(--font-rounded),sans-serif}"
+    },
+    {
+      "name": "Text Link",
+      "kind": "nav",
+      "description": "Links beside or under text.",
+      "html": "<a class=\"ds-link\" href=\"#\">Case study</a>",
+      "css": ".ds-link{color:#07070f;font:800 18px var(--font-rounded),sans-serif;text-decoration:underline 3px;text-underline-offset:5px}.ds-link:hover{text-decoration-thickness:5px;text-underline-offset:7px}.ds-link:active{opacity:.8}.ds-link:focus-visible{outline:4px solid #07070f;outline-offset:4px}"
+    },
+    {
+      "name": "Two Tubes",
+      "kind": "custom",
+      "description": "AI's part is empty glass; Cirilo's is full.",
+      "html": "<div class=\"ds-tubes\"><div class=\"ds-ai\"><b>AI</b><br>Flags bugs and drafts tests.</div><div class=\"ds-me\"><b>Me</b><br>Verify, challenge, and decide what merges.</div></div>",
+      "css": ".ds-tubes{display:grid;gap:16px;padding:20px;background:#07070f;font:500 18px/1.5 var(--font-rounded),sans-serif}.ds-ai,.ds-me{padding:22px 34px;border:5px solid #f7f32e;border-radius:56px;color:#fff}.ds-ai b{color:#f7f32e}.ds-me{border-color:#00e5ff;background:#00e5ff;color:#07070f}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Island in the Flask",
+    "overview": "The lab flask holds a tropical night, and it floats on the sea in front of the page. The home page is one trip: pink sky, into the sea, ashore on the pink island, through the night, and out into a yellow morning.\n\nEverything is flat. Colour owns whole regions, black does the drawing, and rounded type keeps it friendly. The one glowing thing is the neon CJ Lab sign.",
+    "keyCharacteristics": [
+      "Full-width colour fields joined by waves, or by the island",
+      "Thick black outlines and rules, 5 to 7px",
+      "One rounded typeface in two weights",
+      "Palms, sea and flask drawn as flat SVG"
+    ],
+    "rules": [
+      {
+        "name": "Two Inks",
+        "body": "Text is night on bright fields. On night and violet it is white, with yellow for headings and links. No greys and no tinted text.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Do give each new section one colour field, and join the sea and the purple certificates field with `WaveEdge`.",
+      "Do draw new art from the shapes in `components/lab/art.tsx`.",
+      "Do use a 4px focus outline that contrasts with the field."
+    ],
+    "donts": [
+      "Don't add shadows, gradients or glass.",
+      "Don't set text in purple, or yellow text on a bright field.",
+      "Don't bring back terminal labels, monospace headings or blueprint grids.",
+      "Don't let a layout animation run when reduced motion is on."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "673dd709cb68baf25477bba8dd52c32de4e5ccb601fe1b1cf79cb25b34c23e41"
+  }
+}

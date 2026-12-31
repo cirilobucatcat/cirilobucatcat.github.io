@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Caret, cx } from "./blueprint";
+import { NeonLogo } from "./lab/art";
+import { cx } from "./ui";
 import { NAV_ITEMS, SECTIONS, SITE, type SectionId } from "../lib/site";
 
 /** The home page section at the reading position, or null in the hero and on other pages. */
@@ -37,10 +38,23 @@ function useCurrentSection() {
     return current;
 }
 
+/** True once the page has moved under the header, which then gets its own ground. */
+function useScrolled() {
+    const [scrolled, setScrolled] = useState(false);
+    useEffect(() => {
+        const update = () => setScrolled(window.scrollY > 16);
+        update();
+        window.addEventListener("scroll", update, { passive: true });
+        return () => window.removeEventListener("scroll", update);
+    }, []);
+    return scrolled;
+}
+
 export default function Header() {
     const [open, setOpen] = useState(false);
     const menuButton = useRef<HTMLButtonElement>(null);
     const current = useCurrentSection();
+    const scrolled = useScrolled();
 
     // While the menu is open: lock the page behind it, close on Escape, and close if the window grows to the wide layout.
     useEffect(() => {
@@ -67,63 +81,40 @@ export default function Header() {
     }, [open]);
 
     return (
-        <header className="tb-nav">
-            <nav aria-label="Main" className="tb-nav-inner">
-                <Link href="/" className="tb-nav-brand" onClick={() => setOpen(false)}>
-                    <span className="tb-nav-tilde" aria-hidden="true">
-                        ~/
-                    </span>
-                    <span>{SITE.handle}</span>
-                    <span className="sr-only">, home</span>
-                    <span className="tb-nav-prompt" aria-hidden="true">
-                        $
-                    </span>
-                    <Caret />
-                </Link>
+        <header className={cx("nav", scrolled && "nav-stuck", open && "nav-open")}>
+            <nav aria-label="Main" className="nav-bar">
+                <div className="wrap nav-inner">
+                    <Link href="/" className="nav-logo" onClick={() => setOpen(false)}>
+                        <NeonLogo />
+                        <span className="sr-only">CJ Lab, {SITE.name}, home</span>
+                    </Link>
 
-                <button
-                    ref={menuButton}
-                    type="button"
-                    className="tb-btn tb-btn-ghost tb-btn-sm lg:hidden"
-                    aria-expanded={open}
-                    aria-controls="nav-links"
-                    onClick={() => setOpen((v) => !v)}
-                >
-                    {open ? "close" : "menu"}
-                </button>
+                    <button
+                        ref={menuButton}
+                        type="button"
+                        className="btn nav-toggle"
+                        aria-expanded={open}
+                        aria-controls="nav-links"
+                        onClick={() => setOpen((v) => !v)}
+                    >
+                        {open ? "Close" : "Menu"}
+                    </button>
 
-                <ul
-                    id="nav-links"
-                    className={cx(
-                        "basis-full flex-col border-t border-line-rule pt-2 pb-3",
-                        "max-lg:max-h-[calc(100dvh-76px)] max-lg:flex-nowrap max-lg:overflow-y-auto max-lg:overscroll-contain",
-                        "lg:flex lg:basis-auto lg:flex-row lg:flex-wrap lg:items-center lg:gap-x-0.5 lg:border-t-0 lg:p-0",
-                        open ? "flex" : "hidden",
-                    )}
-                >
-                    {NAV_ITEMS.map((item) => (
-                        <li key={item.href}>
-                            <Link
-                                href={item.href}
-                                className="tb-nav-link block max-lg:px-0"
-                                aria-current={current === item.id ? "location" : undefined}
-                                onClick={() => setOpen(false)}
-                            >
-                                {item.label}
-                            </Link>
-                        </li>
-                    ))}
-                    <li className="max-lg:mt-2">
-                        <Link
-                            href="/#contact"
-                            className="tb-btn tb-btn-ghost tb-btn-sm tb-nav-cta max-lg:ml-0"
-                            aria-current={current === "contact" ? "location" : undefined}
-                            onClick={() => setOpen(false)}
-                        >
-                            ./contact
-                        </Link>
-                    </li>
-                </ul>
+                    <ul id="nav-links" className="nav-links">
+                        {NAV_ITEMS.map((item) => (
+                            <li key={item.href}>
+                                <Link
+                                    href={item.href}
+                                    className="nav-link"
+                                    aria-current={current === item.id ? "location" : undefined}
+                                    onClick={() => setOpen(false)}
+                                >
+                                    {item.label}
+                                </Link>
+                            </li>
+                        ))}
+                    </ul>
+                </div>
             </nav>
         </header>
     );

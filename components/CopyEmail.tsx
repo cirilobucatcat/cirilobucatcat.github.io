@@ -25,14 +25,14 @@ export default function CopyEmail({ email }: { email: string }) {
 
     return (
         <>
-            <button type="button" className="tb-btn tb-btn-ghost" onClick={copy}>
-                {state === "copied" ? "copied" : "copy email"}
+            <button type="button" className="btn btn-outline" onClick={copy}>
+                {state === "copied" ? "Copied" : "Copy email"}
             </button>
-            <span role="status" className={state === "failed" ? "basis-full text-body-sm text-ink-secondary" : "sr-only"}>
+            <span role="status" className={state === "failed" ? "copy-failed" : "sr-only"}>
                 {state === "copied" && "Email address copied"}
                 {state === "failed" && (
                     <>
-                        Copying was blocked. The address is <span className="text-ink select-all">{email}</span>
+                        Copying was blocked. The address is <span className="select-all">{email}</span>
                     </>
                 )}
             </span>

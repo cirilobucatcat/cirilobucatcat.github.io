@@ -1,44 +1,60 @@
-import { ChipList, CommitEntry, TextLink } from "./blueprint";
 import Section from "./Section";
-import TimelineFill from "./TimelineFill";
+import { Button, formatDate } from "./ui";
 import { EXPERIENCE } from "../lib/experience";
 import { SITE } from "../lib/site";
 
-/** A stable, commit-like label for a role. Decoration only: it identifies nothing. */
-function shortHash(input: string) {
-    let hash = 0x811c9dc5;
-    for (let i = 0; i < input.length; i++) {
-        hash ^= input.charCodeAt(i);
-        hash = Math.imul(hash, 0x01000193);
-    }
-    return (hash >>> 0).toString(16).padStart(8, "0").slice(0, 7);
+function Highlights({ lines }: { lines: string[] }) {
+    return (
+        <ul className="bullets">
+            {lines.map((line) => (
+                <li key={line}>{line}</li>
+            ))}
+        </ul>
+    );
 }
 
 export default function Experience() {
     if (EXPERIENCE.length === 0) return null;
 
     return (
-        <Section id="experience" title="Where I've shipped" command="git log --career --graph">
-            <TimelineFill>
-                {EXPERIENCE.map((role, i) => (
-                    <CommitEntry
-                        key={`${role.title}-${role.company ?? ""}-${role.start}`}
-                        hash={shortHash(`${role.title}@${role.company ?? ""}:${role.start}`)}
-                        title={role.title}
-                        company={role.company}
-                        start={role.start}
-                        end={role.end}
-                        lines={role.highlights}
-                        first={i === 0}
-                        last={i === EXPERIENCE.length - 1}
-                    >
-                        {role.stack && role.stack.length > 0 && <ChipList items={role.stack} label={role.company ? `Stack used at ${role.company}` : `Stack used as ${role.title}`} />}
-                    </CommitEntry>
-                ))}
-            </TimelineFill>
-            <TextLink href={SITE.resume} arrow="↗" className="self-start">
-                view resume
-            </TextLink>
+        <Section id="experience" title="Where I've shipped" field="field-pink">
+            <ol className="ruled">
+                {EXPERIENCE.map((role) => {
+                    const [lead, ...rest] = role.highlights;
+                    return (
+                        <li key={`${role.title}-${role.company ?? ""}-${role.start}`} className="ruled-row">
+                            <p className="row-date">
+                                <time dateTime={role.start}>{formatDate(role.start)}</time> to{" "}
+                                {role.end ? <time dateTime={role.end}>{formatDate(role.end)}</time> : "present"}
+                            </p>
+                            <div>
+                                <h3 className="row-title">
+                                    {role.title}
+                                    {role.company && `, ${role.company}`}
+                                </h3>
+                                {lead && <p>{lead}</p>}
+                                {rest.length > 0 && (
+                                    <details className="more">
+                                        <summary>
+                                            <span className="more-closed">Show {rest.length} more</span>
+                                            <span className="more-open">Show less</span>
+                                        </summary>
+                                        <Highlights lines={rest} />
+                                    </details>
+                                )}
+                                {role.stack && role.stack.length > 0 && (
+                                    <ul className="inline-list" aria-label={role.company ? `Stack used at ${role.company}` : `Stack used as ${role.title}`}>
+                                        {role.stack.map((tool) => (
+                                            <li key={tool}>{tool}</li>
+                                        ))}
+                                    </ul>
+                                )}
+                            </div>
+                        </li>
+                    );
+                })}
+            </ol>
+            <Button href={SITE.resume}>View resume</Button>
         </Section>
     );
 }

@@ -29,7 +29,7 @@ Faster with AI, fully owned: AI is used at every step (plan, build, review, ship
 
 ## Brand Commitments
 
-- Keep the existing terminal/blueprint identity (command-line and technical-drawing theme).
+- CJ Lab identity (neon flask, tropical island), chosen by Cirilo on 2026-12-31. It replaced the terminal/blueprint theme. DESIGN.md records it.
 - Keep the current wording. Copy changes need Cirilo's approval.
 - Name as shown: Cirilo Bucatcat Jr. Role as shown: Full-stack Web Developer.
 
