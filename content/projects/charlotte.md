@@ -5,7 +5,3 @@ Charlotte is a made-to-order cake shop for signature cakes, petits gâteaux, gif
 The result is an editorial storefront on a warm cream ground: a refined serif with one italic accent word per headline, quiet uppercase labels, hairlines instead of shadows, and the brand pink used as large, confident fields. Every product sits inside an arch.
 
 I took the design through three visual directions, then turned the chosen one into a working prototype, a handoff spec for a Next.js build, and a reusable design system.
-
-## Key features
-
-- Coming soon

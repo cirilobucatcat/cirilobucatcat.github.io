@@ -7,6 +7,9 @@ import Workflow from "../components/Workflow";
 import Experience from "../components/Experience";
 import Certificates from "../components/Certificates";
 import Contact from "../components/Contact";
+import Intro from "../components/lab/Intro";
+import { IslandShore, WaveEdge } from "../components/lab/art";
+import { EXPERIENCE } from "../lib/experience";
 import { SITE, jsonLd } from "../lib/site";
 
 export const metadata: Metadata = {
@@ -60,14 +63,18 @@ const structuredData = {
 
 export default function Home() {
     return (
-        <main id="main-content" className="flex-1">
+        <main id="main-content">
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(structuredData) }} />
+            <Intro />
             <Hero />
             <Projects />
-            <TechStack />
+            <WaveEdge from="var(--cyan)" to="var(--deep)" drift />
             <Services />
-            <Workflow />
+            {EXPERIENCE.length > 0 && <IslandShore />}
             <Experience />
+            <Workflow />
+            <TechStack />
+            <WaveEdge from="var(--night)" to="var(--violet)" />
             <Certificates />
             <Contact />
         </main>

@@ -1,15 +1,19 @@
 import type { Metadata, Viewport } from "next";
-import { JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
+import { LabSprite } from "../components/lab/art";
+import { INTRO_SCRIPT } from "../lib/intro";
 import { SITE } from "../lib/site";
 import "./globals.css";
 
-// Terminal Blueprint uses one family, in three weights.
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
-  variable: "--font-jetbrains-mono",
+// M PLUS Rounded 1c, Latin only. Google's own stylesheet for it carries over a hundred Japanese subsets.
+const rounded = localFont({
+  src: [
+    { path: "./fonts/m-plus-rounded-1c-500-latin.woff2", weight: "500" },
+    { path: "./fonts/m-plus-rounded-1c-800-latin.woff2", weight: "800" },
+  ],
+  variable: "--font-rounded",
   display: "swap",
 });
 
@@ -62,8 +66,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#050e1f",
-  colorScheme: "dark",
+  themeColor: "#ff2e88",
+  colorScheme: "light",
   width: "device-width",
   initialScale: 1,
 };
@@ -71,12 +75,15 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     // data-scroll-behavior keeps route changes instant while in-page links scroll smoothly.
-    <html lang="en" className={jetbrainsMono.variable} data-scroll-behavior="smooth">
+    // suppressHydrationWarning: the intro script sets data-intro on this element before React loads.
+    <html lang="en" className={rounded.variable} data-scroll-behavior="smooth" suppressHydrationWarning>
       <body>
+        <script dangerouslySetInnerHTML={{ __html: INTRO_SCRIPT }} />
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>
-        <div id="top" className="tb-grid site-page">
+        <LabSprite />
+        <div id="top" className="page">
           <Header />
           {children}
           <Footer />

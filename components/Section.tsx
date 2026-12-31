@@ -1,24 +1,24 @@
 import type { ReactNode } from "react";
-import { SectionHeader, cx } from "./blueprint";
-import { sectionMeta, type SectionId } from "../lib/site";
+import { cx } from "./ui";
+import type { SectionId } from "../lib/site";
 
 type SectionProps = {
     id: SectionId;
     title: string;
-    /** Shell command under the title, without the $. */
-    command: string;
+    /** The colour field the section sits on, e.g. "field-cyan". */
+    field: string;
     children: ReactNode;
 };
 
-/** One sheet of the home page: numbered header, then the section's content. */
-export default function Section({ id, title, command, children }: SectionProps) {
-    const meta = sectionMeta(id);
+/** One colour field of the home page, with its heading. */
+export default function Section({ id, title, field, children }: SectionProps) {
     const headingId = `${id}-heading`;
-
     return (
-        <section id={id} aria-labelledby={headingId} className={cx("site-section", meta.band && "site-section-band")}>
-            <div className="site-container flex flex-col gap-8 py-(--space-section)">
-                <SectionHeader id={headingId} index={meta.index} label={meta.label} title={title} command={command} sheet={meta.sheet} />
+        <section id={id} aria-labelledby={headingId} className={cx("field", field)}>
+            <div className="wrap">
+                <h2 id={headingId} className="section-title">
+                    {title}
+                </h2>
                 {children}
             </div>
         </section>
